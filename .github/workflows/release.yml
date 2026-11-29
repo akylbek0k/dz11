@@ -1,0 +1,49 @@
+name: Build and Release Electron NSIS Installer
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-nsis:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Web bundle & Windows NSIS Installer
+        run: npm run dist
+
+      - name: Verify installer artifact
+        shell: pwsh
+        run: Get-ChildItem -Path release
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "AkylRTC Video Interview ${{ github.ref_name }}"
+          body: |
+            Windows desktop installer (**NSIS**) for **AkylRTC Video Interview** (WebRTC 1-on-1 Video Interview).
+
+            - **Application:** AkylRTC Video Interview
+            - **Author:** Акылбек Асанбеков (Akylbek Asanbekov)
+            - **Stack:** Electron + NSIS + React 18 + TypeScript + WebRTC
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release/AkylRTC-Video-Interview-Setup-*.exe

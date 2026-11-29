@@ -1,12 +1,28 @@
 {
-  "name": "webrtc-video-interview",
+  "name": "akylrtc-video-interview",
   "private": true,
   "version": "1.0.0",
+  "description": "AkylRTC Video Interview — Desktop WebRTC 1-on-1 video interview application",
+  "author": {
+    "name": "Akylbek Asanbekov",
+    "email": "farhatovichakylbek@gmail.com",
+    "url": "https://github.com/akylbek0k"
+  },
+  "license": "MIT",
+  "homepage": "https://akylbek0k.github.io/dz11/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/akylbek0k/dz11.git"
+  },
+  "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "electron:start": "npm run build && electron .",
+    "electron:build": "npm run build && electron-builder --win nsis --publish never",
+    "dist": "npm run build && electron-builder --win nsis --publish never"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -16,7 +32,46 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react-swc": "^3.7.1",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
     "typescript": "^5.6.3",
     "vite": "^5.4.10"
+  },
+  "build": {
+    "appId": "com.akylbek0k.akylrtc",
+    "productName": "AkylRTC Video Interview",
+    "copyright": "Copyright © 2026 Akylbek Asanbekov",
+    "directories": {
+      "output": "release",
+      "buildResources": "electron/assets"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/assets/icon.ico",
+      "artifactName": "AkylRTC-Video-Interview-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AkylRTC Video Interview",
+      "installerIcon": "electron/assets/icon.ico",
+      "uninstallerIcon": "electron/assets/icon.ico",
+      "installerHeaderIcon": "electron/assets/icon.ico",
+      "deleteAppDataOnUninstall": false
+    }
   }
 }

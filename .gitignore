@@ -11,6 +11,8 @@ node_modules/
 # Production build artifacts
 dist/
 build/
+release/
+dist-electron/
 
 # Local env files
 .env
